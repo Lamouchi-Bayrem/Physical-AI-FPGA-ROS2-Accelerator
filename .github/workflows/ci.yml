@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  rtl-and-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ghdl
+      - run: ./scripts/simulate/run_rtl_tests.sh
+      - run: python3 models/golden_models/int8_matmul_golden.py
+      - run: python3 models/golden_models/sobel_golden.py
